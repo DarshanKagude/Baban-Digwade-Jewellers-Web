@@ -1,0 +1,37 @@
+{
+  "rules": {
+    ".read": true,
+    "settings": {
+      ".write": "auth != null && (auth.token.email == 'babandigwade1983@gmail.com' || auth.token.email == 'kagudedarshan4787@gmail.com')",
+      "rates": {
+        ".validate": "newData.hasChildren(['gold24k', 'gold22k', 'gold20k', 'gold18k', 'silver', 'lastUpdate']) && newData.child('gold22k').val() * 100 % 1 == 0 && newData.child('gold22k').val() >= newData.child('gold24k').val() * 0.92 - 0.005 && newData.child('gold22k').val() < newData.child('gold24k').val() * 0.92 + 0.005 && newData.child('gold20k').val() * 100 % 1 == 0 && newData.child('gold20k').val() >= newData.child('gold24k').val() * 0.84 - 0.005 && newData.child('gold20k').val() < newData.child('gold24k').val() * 0.84 + 0.005 && newData.child('gold18k').val() * 100 % 1 == 0 && newData.child('gold18k').val() >= newData.child('gold24k').val() * 0.76 - 0.005 && newData.child('gold18k').val() < newData.child('gold24k').val() * 0.76 + 0.005",
+        "gold24k": {
+          ".validate": "newData.isNumber() && newData.val() * 100 % 1 == 0 && newData.val() >= 100 && newData.val() <= 1000000"
+        },
+        "gold22k": {
+          ".validate": "newData.isNumber() && newData.val() * 100 % 1 == 0 && newData.val() > 0"
+        },
+        "gold20k": {
+          ".validate": "newData.isNumber() && newData.val() * 100 % 1 == 0 && newData.val() > 0"
+        },
+        "gold18k": {
+          ".validate": "newData.isNumber() && newData.val() * 100 % 1 == 0 && newData.val() > 0"
+        },
+        "silver": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 100000"
+        },
+        "lastUpdate": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        }
+      }
+    },
+    "products": {
+      ".write": "auth != null && (auth.token.email == 'babandigwade1983@gmail.com' || auth.token.email == 'kagudedarshan4787@gmail.com')"
+    },
+    "users": {
+        "$uid": {
+          ".write": "$uid === auth.uid || (auth != null && (auth.token.email == 'babandigwade1983@gmail.com' || auth.token.email == 'kagudedarshan4787@gmail.com'))"
+        }
+    }
+  }
+}
