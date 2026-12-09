@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jewellery Price Calculator | BABAN DIGWADE JEWELLERS</title>
+    <meta name="description"
+        content="Estimate the price of gold jewellery with live BDJ gold rates, adjustable making charges, and fixed 3% GST.">
+    <link rel="canonical" href="https://bdjewels.co.in/calculator.html">
+    <meta property="og:title" content="Jewellery Price Calculator | Baban Digwade Jewellers">
+    <meta property="og:description" content="Estimate gold jewellery prices using current BDJ rates.">
+    <meta property="og:url" content="https://bdjewels.co.in/calculator.html">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/BDJ.png">
+    <link rel="apple-touch-icon" href="images/BDJ.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .calculator-page {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .jewellery-calculator {
+            padding: clamp(1.25rem, 3vw, 2.5rem);
+            background: linear-gradient(135deg, #fff 0%, #fbf9f4 100%);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--gold);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .jewellery-calculator-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .jewellery-calculator-heading h1 {
+            color: var(--maroon);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+        }
+
+        .jewellery-calculator-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .jewellery-calculator-fields {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .jewellery-calculator-fields label {
+            display: block;
+            margin-bottom: 0.35rem;
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        .jewellery-calculator-fields input,
+        .jewellery-calculator-fields select {
+            width: 100%;
+            min-height: 48px;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: #fff;
+            color: var(--charcoal);
+            font: inherit;
+        }
+
+        .jewellery-price-summary {
+            padding: 1.5rem;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+
+        .jewellery-price-summary h2 {
+            margin-bottom: 0.75rem;
+            color: var(--maroon);
+            font-size: 1.35rem;
+        }
+
+        .jewellery-price-summary dl {
+            margin: 0;
+        }
+
+        .jewellery-price-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .jewellery-price-row dt {
+            color: #666;
+        }
+
+        .jewellery-price-row dd {
+            margin: 0;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .jewellery-price-row.total {
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--gold);
+            border-bottom: 0;
+        }
+
+        .jewellery-price-row.total dt,
+        .jewellery-price-row.total dd {
+            color: var(--maroon);
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .jewellery-calculator-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-top: 1.25rem;
+        }
+
+        .jewellery-calculator-actions button {
+            min-height: 44px;
+            padding: 0.65rem 0.9rem;
+            border: 0;
+            border-radius: var(--radius-md);
+            background: var(--maroon);
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 600;
+        }
+
+        .jewellery-calculator-actions button:hover {
+            background: var(--maroon-dark);
+        }
+
+        .jewellery-calculator-actions .secondary {
+            background: var(--charcoal);
+        }
+
+        .jewellery-calculator-message {
+            min-height: 1.5rem;
+            margin-top: 0.5rem;
+            color: var(--maroon);
+            text-align: center;
+        }
+
+        .estimate-print-only {
+            display: none;
+        }
+
+        @media (max-width: 700px) {
+            .jewellery-calculator-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .jewellery-price-summary {
+                padding: 1.1rem;
+            }
+        }
+
+        @media print {
+            body.jewellery-estimate-printing * {
+                visibility: hidden !important;
+            }
+
+            body.jewellery-estimate-printing .estimate-print-only,
+            body.jewellery-estimate-printing .estimate-print-only * {
+                visibility: visible !important;
+            }
+
+            body.jewellery-estimate-printing .estimate-print-only {
+                display: block;
+                position: absolute;
+                inset: 0;
+                padding: 2rem;
+                color: #222;
+                font-family: Arial, sans-serif;
+            }
+
+            .estimate-print-only img {
+                width: 90px;
+                margin-bottom: 1rem;
+            }
+
+            .estimate-print-only h1,
+            .estimate-print-only h2 {
+                color: #800000;
+            }
+
+            .estimate-print-only table {
+                width: 100%;
+                margin: 1.5rem 0;
+                border-collapse: collapse;
+            }
+
+            .estimate-print-only th,
+            .estimate-print-only td {
+                padding: 0.65rem;
+                border: 1px solid #ddd;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+        <div class="loader">
+            <img src="images/BDJ.png" alt="BDJ Logo" class="preloader-logo">
+        </div>
+    </div>
+
+    <header>
+        <div class="top-bar">
+            <a href="./" class="logo">
+                <img src="images/BDJ.png" alt="Baban Digwade Jewellers Logo">
+                <span class="logo-text">
+                    BABAN DIGWADE JEWELLERS <span
+                        style="font-size:0.7em;text-transform:lowercase;font-weight:400;margin-left:5px;">pattan kodoli.</span>
+                    <small style="display:block;font-size:0.6em;letter-spacing:1px;font-weight:400;">be ornated | since 1983</small>
+                </span>
+            </a>
+            <div class="top-actions">
+                <a href="https://wa.me/917075287528" target="_blank" class="phone-link"><i class="fab fa-whatsapp"></i> 7075287528</a>
+                <a href="rate.html" class="gold-rate-btn"><i class="fas fa-chart-line"></i> Rate</a>
+                <a href="auth.html" id="header-user-btn"><i class="fas fa-user-circle"></i> <span id="header-user-label">Account</span></a>
+            </div>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="./">Home</a></li>
+                <li><a href="category.html?type=collections">Collections</a></li>
+                <li><a href="category.html?type=gold">Gold</a></li>
+                <li><a href="category.html?type=silver">Silver</a></li>
+                <li><a href="schemes.html">Monthly Schemes</a></li>
+                <li><a href="calculator.html" class="active">Price Calculator</a></li>
+                <li><a href="category.html?type=gifting">Gifting Articles</a></li>
+            </ul>
+        </nav>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const mobileBtn = document.getElementById('mobile-menu-btn');
+                const nav = document.querySelector('nav');
+                if (mobileBtn && nav) {
+                    mobileBtn.addEventListener('click', () => nav.classList.toggle('nav-active'));
+                }
+
+                if (localStorage.getItem('bdj_user_session')) {
+                    document.getElementById('header-user-label').textContent = 'My Account';
+                }
+            });
+        </script>
+    </header>
+
+    <div class="breadcrumbs-nav" style="padding:1.5rem 5% 0;">
+        <a href="./">Home</a>
+        <span class="separator">/</span>
+        <span class="current">Jewellery Price Calculator</span>
+    </div>
+
+    <main class="calculator-page">
+        <section class="jewellery-calculator" id="jewellery-calculator" aria-labelledby="jewellery-calculator-title">
+            <div class="jewellery-calculator-heading">
+                <h1 id="jewellery-calculator-title">Jewellery Price Calculator</h1>
+                <p>Estimate your gold jewellery price using today's BDJ gold rates.</p>
+            </div>
+            <div class="jewellery-calculator-grid">
+                <form id="jewellery-calculator-form" class="jewellery-calculator-fields">
+                    <div>
+                        <label for="jewellery-category">Jewellery Category</label>
+                        <select id="jewellery-category" required>
+                            <option>Ring</option>
+                            <option>Necklace</option>
+                            <option>Chain</option>
+                            <option>Bracelet</option>
+                            <option>Bangles</option>
+                            <option>Earrings</option>
+                            <option>Mangalsutra</option>
+                            <option>Pendant</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jewellery-purity">Gold Purity</label>
+                        <select id="jewellery-purity" required>
+                            <option value="24">24K</option>
+                            <option value="22" selected>22K</option>
+                            <option value="20">20K</option>
+                            <option value="18">18K</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="jewellery-weight">Gold Weight (grams)</label>
+                        <input id="jewellery-weight" type="number" min="0.001" step="0.001" placeholder="e.g. 5.750" required>
+                    </div>
+                    <div>
+                        <label for="making-method">Making Charges Method</label>
+                        <select id="making-method" required>
+                            <option value="percentage">Percentage</option>
+                            <option value="perGram">Fixed amount per gram</option>
+                            <option value="fixed">Fixed total amount</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="making-charge" id="making-charge-label">Making Charge (%)</label>
+                        <input id="making-charge" type="number" min="0" step="0.01" value="15" required>
+                    </div>
+                </form>
+
+                <div class="jewellery-price-summary" aria-live="polite">
+                    <h2>Live Price Breakdown</h2>
+                    <dl>
+                        <div class="jewellery-price-row"><dt>Jewellery Category</dt><dd id="estimate-category">Ring</dd></div>
+                        <div class="jewellery-price-row"><dt>Gold Purity</dt><dd id="estimate-purity">22K</dd></div>
+                        <div class="jewellery-price-row"><dt>Gold Weight</dt><dd id="estimate-weight">—</dd></div>
+                        <div class="jewellery-price-row"><dt>Gold Rate per Gram</dt><dd id="estimate-rate">—</dd></div>
+                        <div class="jewellery-price-row"><dt>Making Charges</dt><dd id="estimate-making">—</dd></div>
+                        <div class="jewellery-price-row"><dt>Subtotal</dt><dd id="estimate-subtotal">—</dd></div>
+                        <div class="jewellery-price-row"><dt>GST (3%)</dt><dd id="estimate-gst">—</dd></div>
+                        <div class="jewellery-price-row total"><dt>Final Estimated Price</dt><dd id="estimate-final">—</dd></div>
+                    </dl>
+                    <p id="estimate-last-updated">Gold rate update time: Waiting for rates…</p>
+                    <div class="jewellery-calculator-actions">
+                        <button type="button" id="reset-jewellery-calculator" class="secondary">Reset Calculator</button>
+                        <button type="button" id="download-jewellery-estimate">Download Estimate as PDF</button>
+                        <button type="button" id="print-jewellery-estimate" class="secondary">Print Estimate</button>
+                        <button type="button" id="share-jewellery-estimate">Share via WhatsApp</button>
+                        <button type="button" id="copy-jewellery-estimate" class="secondary">Copy Breakdown</button>
+                    </div>
+                    <p id="jewellery-calculator-message" class="jewellery-calculator-message" role="status"></p>
+                </div>
+            </div>
+            <div class="estimate-print-only" id="jewellery-estimate-print"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="./">Home</a></li>
+                    <li><a href="rate.html">Today's Rates</a></li>
+                    <li><a href="calculator.html">Jewellery Price Calculator</a></li>
+                    <li><a href="schemes.html">Monthly Schemes</a></li>
+                    <li><a href="auth.html">My Account</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Showroom Contact</h4>
+                <p style="color:#ccc;font-size:0.9rem;line-height:1.6;">
+                    Mandpe Galli Bazarpeth Line,<br>
+                    Pattan Kodoli, Maharashtra<br>
+                    Email: babandigwade1983@gmail.com<br>
+                    Phone: <a href="https://wa.me/917075287528" target="_blank" style="color:#ccc;"><i class="fab fa-whatsapp"></i> +91 7075287528</a><br>
+                    Timings: 10:00 AM – 8:30 PM (All 7 Days)
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BABAN DIGWADE JEWELLERS <span style="display:block;">Be Ornated | Since 1983 · Pattan Kodoli</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/917075287528" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script type="module" src="data.js"></script>
+    <script type="module" src="rate-sync.js"></script>
+    <script src="chatbot.js"></script>
+    <script type="module" src="jewellery-calculator.js"></script>
+</body>
+
+</html>
