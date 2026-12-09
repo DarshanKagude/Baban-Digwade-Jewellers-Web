@@ -12,7 +12,7 @@
     const BOT_CONFIG = {
         name: 'BDJ Suvarna Assistant',
         brand: 'Baban Digwade Jewellers',
-        phone: '918390907528',
+        phone: '917075287528',
         address: 'Mandpe Galli Bazarpeth Line, Pattan Kodoli, Kolhapur',
         mapsUrl: 'https://www.google.com/maps/dir//Baban+Digwade+Jewellers+Pattan+Kodoli',
         timing: '10:00 AM – 8:30 PM (Open 7 Days)',
@@ -160,9 +160,9 @@
     function getLivePrices() {
         const p = window.prices || {};
         return {
-            gold18k: p.gold18k || 46000,
-            gold20k: p.gold20k || 52000,
-            gold22k: p.gold22k || 58450,
+            gold18k: p.gold18k || 48458,
+            gold20k: p.gold20k || 53558,
+            gold22k: p.gold22k || 58659,
             gold24k: p.gold24k || 63760,
             silver: p.silver || 74.2,
             lastUpdate: p.lastUpdate || 'Today'
@@ -448,7 +448,7 @@
 
                     <div class="bot-actions-inline">
                         <a href="schemes.html" class="bot-btn-gold">Explore All Schemes <i class="fas fa-arrow-right"></i></a>
-                        <a href="https://wa.me/918390907528?text=Hello%20BDJ,%20I%20want%20to%20enroll%20in%20the%2011%2B1%20Gold%20Savings%20Scheme." target="_blank" class="bot-btn-whatsapp"><i class="fab fa-whatsapp"></i> Enroll on WhatsApp</a>
+                        <a href="https://wa.me/917075287528?text=Hello%20BDJ,%20I%20want%20to%20enroll%20in%20the%2011%2B1%20Gold%20Savings%20Scheme." target="_blank" class="bot-btn-whatsapp"><i class="fab fa-whatsapp"></i> Enroll on WhatsApp</a>
                     </div>
                 </div>
             `;
@@ -471,7 +471,7 @@
                     10:00 AM – 8:30 PM (Open all 7 days of the week)</p>
                     
                     <p><strong>📞 Contact & WhatsApp:</strong><br>
-                    +91 8390907528 &bull; babandigwade1983@gmail.com</p>
+                    +91 7075287528 &bull; babandigwade1983@gmail.com</p>
 
                     <div class="bot-actions-inline">
                         <a href="${BOT_CONFIG.mapsUrl}" target="_blank" class="bot-btn-gold"><i class="fas fa-directions"></i> Get Google Maps Directions</a>
